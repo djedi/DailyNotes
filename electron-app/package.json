@@ -1,7 +1,17 @@
 {
   "name": "dailynotes-desktop",
   "version": "1.0.0",
+  "releaseTag": "",
+  "description": "DailyNotes desktop app with bundled local SQLite mode and self-hosted server support",
+  "main": "main.js",
   "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac --arm64",
+    "dist:win": "electron-builder --win --x64",
+    "dist:linux": "electron-builder --linux --x64"
+  },
   "dependencies": {
     "electron-store": "^8.1.0"
   },
@@ -12,5 +22,81 @@
   "overrides": {
     "glob": "^10.5.0",
     "js-yaml": "^4.1.1"
+  },
+  "build": {
+    "appId": "com.dailynotes.desktop",
+    "productName": "DailyNotes",
+    "artifactName": "DailyNotes-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "setup.html",
+      "updater.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../desktop-dist/dailynotes-server",
+        "to": "backend",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Office",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
   }
 }

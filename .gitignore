@@ -19,8 +19,11 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+!electron-app/build/
+!electron-app/build/**
 develop-eggs/
 dist/
+desktop-dist/
 downloads/
 eggs/
 .eggs/
@@ -42,6 +45,7 @@ MANIFEST
 #  before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
+!desktop_server.spec
 
 # Installer logs
 pip-log.txt

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DailyNotes — Choose Mode</title>
+    <style>
+      :root {
+        --bg: #f5f7fa;
+        --card-bg: #ffffff;
+        --text: #1f2933;
+        --muted: #52606d;
+        --border: #d9e2ec;
+        --accent: #56cc9d;
+        --accent-hover: #3eb988;
+        --accent-text: #0f2920;
+        --input-bg: #f8fafc;
+        --error: #e53e3e;
+        --success: #2f855a;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1e272c;
+          --card-bg: #263238;
+          --text: #eeffff;
+          --muted: #9eb0b8;
+          --border: #37474f;
+          --accent: #56cc9d;
+          --accent-hover: #6ad7ab;
+          --accent-text: #0f2920;
+          --input-bg: #1c2529;
+          --error: #fc8181;
+          --success: #68d391;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 720px;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .header h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        transition: border-color 0.15s ease;
+      }
+
+      .card.active {
+        border-color: var(--accent);
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(86, 204, 157, 0.18);
+        color: var(--accent);
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .field label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      input[type='url'] {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--input-bg);
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+      }
+
+      input[type='url']:focus {
+        border-color: var(--accent);
+      }
+
+      button {
+        width: 100%;
+        padding: 11px 16px;
+        border-radius: 8px;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease, opacity 0.15s ease;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        border-color: var(--accent);
+      }
+
+      .status {
+        font-size: 13px;
+        min-height: 18px;
+        margin-top: 6px;
+      }
+
+      .status.error {
+        color: var(--error);
+      }
+
+      .status.success {
+        color: var(--success);
+      }
+
+      .status.info {
+        color: var(--muted);
+      }
+
+      .footer {
+        margin-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .link-btn {
+        width: auto;
+        padding: 0;
+        background: none;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="header">
+        <h1>DailyNotes</h1>
+        <p>Choose how you want to run DailyNotes. You can switch anytime from the app menu.</p>
+      </div>
+
+      <div class="grid">
+        <section class="card" id="local-card">
+          <div>
+            <h2>Local Mode <span class="badge">SQLite</span></h2>
+            <p>
+              Run DailyNotes completely offline on this computer. Your notes are encrypted and stored
+              locally with automatic sign-in.
+            </p>
+          </div>
+          <div>
+            <button id="local-btn" class="btn-primary">Use Local SQLite</button>
+            <div id="local-status" class="status info"></div>
+          </div>
+        </section>
+
+        <section class="card" id="remote-card">
+          <div>
+            <h2>Self-Hosted Server</h2>
+            <p>
+              Connect to your existing DailyNotes server over the network to sync across devices.
+            </p>
+            <div class="field">
+              <label for="remote-url">Server URL</label>
+              <input
+                id="remote-url"
+                type="url"
+                placeholder="https://notes.example.com"
+                autocomplete="url"
+              />
+            </div>
+          </div>
+          <div>
+            <button id="remote-btn" class="btn-secondary">Connect to Server</button>
+            <div id="remote-status" class="status info"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer">
+        <div>
+          Local data: <span id="data-dir">...</span>
+          <button id="open-data-btn" class="link-btn" type="button">Open folder</button>
+        </div>
+        <div id="version-label"></div>
+      </div>
+    </main>
+
+    <script>
+      const localBtn = document.getElementById('local-btn');
+      const localStatus = document.getElementById('local-status');
+      const remoteBtn = document.getElementById('remote-btn');
+      const remoteInput = document.getElementById('remote-url');
+      const remoteStatus = document.getElementById('remote-status');
+      const dataDirEl = document.getElementById('data-dir');
+      const openDataBtn = document.getElementById('open-data-btn');
+      const versionLabel = document.getElementById('version-label');
+      const localCard = document.getElementById('local-card');
+      const remoteCard = document.getElementById('remote-card');
+
+      function setBusy(busy) {
+        localBtn.disabled = busy;
+        remoteBtn.disabled = busy;
+        remoteInput.disabled = busy;
+      }
+
+      async function init() {
+        const cfg = await window.dailyNotesDesktop.getConfig();
+        dataDirEl.textContent = cfg.dataDir || '';
+        versionLabel.textContent = cfg.releaseTag ? `v${cfg.releaseTag}` : `v${cfg.appVersion}`;
+        if (cfg.remoteUrl) {
+          remoteInput.value = cfg.remoteUrl;
+        }
+        if (cfg.mode === 'local') {
+          localCard.classList.add('active');
+        } else if (cfg.mode === 'remote') {
+          remoteCard.classList.add('active');
+        }
+      }
+
+      localBtn.addEventListener('click', async () => {
+        setBusy(true);
+        localStatus.className = 'status info';
+        localStatus.textContent = 'Starting local DailyNotes server...';
+        remoteStatus.textContent = '';
+
+        const res = await window.dailyNotesDesktop.startLocalMode();
+        if (!res.ok) {
+          localStatus.className = 'status error';
+          localStatus.textContent = res.error || 'Failed to start local server.';
+          setBusy(false);
+        }
+      });
+
+      async function connectRemote() {
+        const url = remoteInput.value.trim();
+        if (!url) {
+          remoteStatus.className = 'status error';
+          remoteStatus.textContent = 'Please enter a server URL.';
+          remoteInput.focus();
+          return;
+        }
+
+        setBusy(true);
+        remoteStatus.className = 'status info';
+        remoteStatus.textContent = 'Checking server connection...';
+        localStatus.textContent = '';
+
+        const check = await window.dailyNotesDesktop.testRemoteUrl(url);
+        if (!check.ok) {
+          remoteStatus.className = 'status error';
+          remoteStatus.textContent = check.error || 'Could not reach server.';
+          setBusy(false);
+          return;
+        }
+
+        remoteStatus.className = 'status success';
+        remoteStatus.textContent = 'Connected! Loading DailyNotes...';
+        const res = await window.dailyNotesDesktop.startRemoteMode(check.normalizedUrl);
+        if (!res.ok) {
+          remoteStatus.className = 'status error';
+          remoteStatus.textContent = res.error || 'Failed to connect.';
+          setBusy(false);
+        }
+      }
+
+      remoteBtn.addEventListener('click', connectRemote);
+      remoteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          connectRemote();
+        }
+      });
+
+      openDataBtn.addEventListener('click', () => {
+        window.dailyNotesDesktop.openDataFolder();
+      });
+
+      init();
+    </script>
+  </body>
+</html>
