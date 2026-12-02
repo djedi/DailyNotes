@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "releaseTag": "",
   "description": "DailyNotes desktop app with bundled local SQLite mode and self-hosted server support",
+  "homepage": "https://github.com/djedi/DailyNotes",
+  "author": {
+    "name": "DailyNotes",
+    "email": "dailynotes@users.noreply.github.com"
+  },
   "main": "main.js",
   "license": "MIT",
   "scripts": {
@@ -83,6 +88,7 @@
     "linux": {
       "icon": "build/icon.png",
       "category": "Office",
+      "maintainer": "DailyNotes <dailynotes@users.noreply.github.com>",
       "target": [
         {
           "target": "AppImage",
