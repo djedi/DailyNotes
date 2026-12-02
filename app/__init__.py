@@ -6,15 +6,28 @@ from sqlalchemy.orm import scoped_session, sessionmaker, declarative_base
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, InvalidHashError
 import jwt
+import os
+import sys
 from datetime import datetime, timedelta, timezone
 from functools import wraps
 
 
+def _resolve_dist_dir():
+    env_dist = os.environ.get("DIST_DIR")
+    if env_dist:
+        return env_dist
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return os.path.join(sys._MEIPASS, "dist")
+    return os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "dist"))
+
+
+_dist_dir = _resolve_dist_dir()
+
 app = Quart(
     __name__,
     static_url_path="/static",
-    static_folder="../dist/static",
-    template_folder="../dist",
+    static_folder=os.path.join(_dist_dir, "static"),
+    template_folder=_dist_dir,
 )
 
 app.config.from_object(Config)

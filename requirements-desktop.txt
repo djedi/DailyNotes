@@ -1,0 +1,26 @@
+# Desktop runtime dependencies (SQLite-only, excludes Postgres/MySQL and dev tools)
+quart==0.20.0
+quart-cors==0.7.0
+
+# Database
+alembic==1.14.0
+sqlalchemy[asyncio]==2.0.36
+aiosqlite==0.20.0
+
+# ASGI Server
+uvicorn[standard]==0.34.0
+
+# Authentication
+pyjwt==2.15.0
+argon2-cffi==23.1.0
+
+# Utilities
+python-frontmatter==1.1.0
+pycryptodome==3.23.0
+httpx==0.28.1
+requests==2.33.0
+python-dateutil==2.9.0.post0
+aiosmtplib==5.1.2
+
+# Bundler
+pyinstaller==6.11.1
